@@ -165,8 +165,84 @@ for r in results:
 
 
 
+# # nested data structures
+# bots = [
+#     {'name': 'Bot_1',
+#     'position': {'x': 3, 'y': 5},
+#     'task_history': ['pickup', 'move', 'place'],
+#     'battery': 56},
+#     {'name': 'Bot_2',
+#     'position': {'x': 6, 'y': 2},
+#     'task_history': ['rotate', 'drop', 'turn']},
+#     {'name': 'Bot_3',
+#     'position': {'x': 4, 'y': 8},
+#     'task_history': ['hold', 'extend_up', 'spin'],
+#     'battery': 35},
+#     {'name': 'Bot_4',
+#     'position': {'x': 2, 'y': 6},
+#     'battery': 97}
+# ]
+
+# def bot_status(bots):
+#     bot_list = []
+#     for bot in bots:
+#         name = bot['name']
+#         x = bot['position']['x']
+#         y = bot['position']['y']
+#         last_task = bot['task_history'][-1]
+#         bot_list.append(f"{name} is at ({x}, {y}), last did: {last_task}")
+#     return bot_list
+
+# bots[1]['position']['x'] = 7
+# bots[2]['position']['y'] = 3
+# bots[0]['task_history'].append('lift')
+
+# feedback = bot_status(bots)
+# for f in feedback:
+#     print(f)
 
 
+# # try/except
+# for bot in bots:
+#     try:
+#         print(bot['battery'])
+#     except KeyError:
+#         print(f"{bot['name']} has no battery info")
+
+
+
+# try/except (exercise)
+bots = [
+    {'name': 'Bot_1',
+    'position': {'x': 3, 'y': 5},
+    'task_history': ['pickup', 'move', 'place'],
+    'battery': 56},
+    {'name': 'Bot_2',
+    'position': {'x': 6, 'y': 2},
+    'task_history': ['rotate', 'drop', 'turn']},
+    {'name': 'Bot_3',
+    'position': {'x': 4, 'y': 8},
+    'task_history': ['hold', 'extend_up', 'spin'],
+    'battery': 35},
+    {'name': 'Bot_4',
+    'position': {'x': 2, 'y': 6},
+    'battery': 97}]
+
+
+def previous_tasks(bots):
+    task_list = []
+    for bot in bots:
+        identity = bot['name']
+        try:
+            ultimate_task = bot['task_history'][-1]
+            task_list.append(f"{identity}'s last task is {ultimate_task}")
+        except KeyError:
+            task_list.append(f"{identity}'s last task is missing")
+    return task_list
+
+responsibilities = previous_tasks(bots)
+for r in responsibilities:
+    print(r)
 
 
 
